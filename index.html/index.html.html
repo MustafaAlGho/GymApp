@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GebrochenesGym">
+    <title>GebrochenesGym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #000;
+        }
+
+        .header {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            width: 50px;
+            height: 30px;
+            margin: 0 auto 10px;
+            position: relative;
+            border: 1px solid #444;
+            border-radius: 4px;
+            overflow: hidden;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 30px 25px;
+            border-color: transparent transparent #c8102e transparent;
+            animation: flagWave 2s ease-in-out infinite;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 25px;
+            height: 10px;
+            background: #000;
+            border-bottom: 10px solid #fff;
+        }
+
+        .logo .green-stripe {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 25px;
+            height: 10px;
+            background: #00732f;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-3px) scale(1.05); }
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.95); }
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { opacity: 0.8; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+            to { opacity: 1; text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab.active {
+            color: #fff;
+            background: #222;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+        }
+
+        .content {
+            padding: 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            animation: slideInUp 0.6s ease-out;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+            border-color: #555;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #fff, #e5e5e5);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #444;
+        }
+
+        .exercise-item {
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeInSlide 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-item:hover {
+            background: #2a2a2a;
+            border-color: #555;
+            transform: translateX(5px);
+            box-shadow: -3px 0 10px rgba(255,255,255,0.1);
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .exercise-stats {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .delete-btn {
+            background: #ff4444;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #222, #111);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: statsGlow 0.8s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.15);
+        }
+
+        @keyframes statsGlow {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stats-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            animation: countUp 1.2s ease-out;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats-label {
+            font-size: 14px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .progress-chart {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .chart-container {
+            height: 200px;
+            background: #222;
+            border-radius: 8px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            padding: 20px 10px 10px;
+            position: relative;
+        }
+
+        .chart-bar {
+            width: 20px;
+            background: linear-gradient(to top, #c8102e, #00732f);
+            border-radius: 3px 3px 0 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: barGrow 1s ease-out;
+        }
+
+        .chart-bar:hover {
+            transform: scaleY(1.1);
+            box-shadow: 0 -5px 15px rgba(200, 16, 46, 0.3);
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0 !important;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .workout-date {
+            font-size: 12px;
+            color: #666;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">
+                <div class="green-stripe"></div>
+            </div>
+            <h1 class="app-title">GebrochenesGym</h1>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('workout')">Training</button>
+            <button class="nav-tab" onclick="switchTab('exercises')">Übungen</button>
+            <button class="nav-tab" onclick="switchTab('stats')">Statistik</button>
+        </div>
+
+        <div class="content">
+            <!-- Training Section -->
+            <div id="workout" class="section active">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px;">Neues Training</h2>
+                    <div class="form-group">
+                        <label class="form-label">Übung auswählen</label>
+                        <select id="exerciseSelect" class="form-input">
+                            <option value="">Übung wählen...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gewicht (kg)</label>
+                        <input type="number" id="weight" class="form-input" placeholder="z.B. 50">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Wiederholungen</label>
+                        <input type="number" id="reps" class="form-input" placeholder="z.B. 12">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sätze</label>
+                        <input type="number" id="sets" class="form-input" placeholder="z.B. 3">
+                    </div>
+                    <button class="btn" onclick="addWorkout()">Training hinzufügen</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Heutige Trainings</h3>
+                    <div id="todayWorkouts"></div>
+                </div>
+            </div>
+
+            <!-- Exercises Section -->
+            <div id="exercises" class="section">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px;">Neue Übung hinzufügen</h2>
+                    <div class="form-group">
+                        <label class="form-label">Übungsname</label>
+                        <input type="text" id="exerciseName" class="form-input" placeholder="z.B. Bankdrücken">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Muskelgruppe</label>
+                        <select id="muscleGroup" class="form-input">
+                            <option value="Brust">Brust</option>
+                            <option value="Rücken">Rücken</option>
+                            <option value="Schultern">Schultern</option>
+                            <option value="Arme">Arme</option>
+                            <option value="Beine">Beine</option>
+                            <option value="Bauch">Bauch</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="addExercise()">Übung hinzufügen</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Meine Übungen</h3>
+                    <div id="exercisesList"></div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div id="stats" class="section">
+                <div class="stats-card">
+                    <div class="stats-number" id="totalWorkouts">0</div>
+                    <div class="stats-label">Gesamte Trainings</div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="stats-number" id="totalWeight">0</div>
+                    <div class="stats-label">Gesamtgewicht (kg)</div>
+                </div>
+
+                <div class="progress-chart">
+                    <div class="chart-title">Fortschritt letzte 7 Tage</div>
+                    <div class="chart-container" id="progressChart">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📊</div>
+                            <p>Starte dein erstes Training um deinen Fortschritt zu sehen!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">Persönliche Rekorde</h3>
+                    <div id="personalRecords"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let exercises = JSON.parse(localStorage.getItem('exercises')) || [];
+        let workouts = JSON.parse(localStorage.getItem('workouts')) || [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateExerciseSelect();
+            updateExercisesList();
+            updateTodayWorkouts();
+            updateStats();
+        });
+
+        function switchTab(tabName) {
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show selected section
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+
+            // Update content when switching to stats
+            if (tabName === 'stats') {
+                updateStats();
+            }
+        }
+
+        function addExercise() {
+            const name = document.getElementById('exerciseName').value.trim();
+            const muscle = document.getElementById('muscleGroup').value;
+
+            if (!name) {
+                alert('Bitte gib einen Übungsnamen ein!');
+                return;
+            }
+
+            const exercise = {
+                id: Date.now(),
+                name: name,
+                muscleGroup: muscle
+            };
+
+            exercises.push(exercise);
+            localStorage.setItem('exercises', JSON.stringify(exercises));
+
+            // Clear form
+            document.getElementById('exerciseName').value = '';
+            document.getElementById('muscleGroup').selectedIndex = 0;
+
+            updateExerciseSelect();
+            updateExercisesList();
+        }
+
+        function deleteExercise(id) {
+            exercises = exercises.filter(ex => ex.id !== id);
+            localStorage.setItem('exercises', JSON.stringify(exercises));
+            updateExerciseSelect();
+            updateExercisesList();
+        }
+
+        function addWorkout() {
+            const exerciseId = document.getElementById('exerciseSelect').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const reps = parseInt(document.getElementById('reps').value);
+            const sets = parseInt(document.getElementById('sets').value);
+
+            if (!exerciseId || !weight || !reps || !sets) {
+                alert('Bitte fülle alle Felder aus!');
+                return;
+            }
+
+            const exercise = exercises.find(ex => ex.id == exerciseId);
+            const workout = {
+                id: Date.now(),
+                exerciseId: exerciseId,
+                exerciseName: exercise.name,
+                weight: weight,
+                reps: reps,
+                sets: sets,
+                date: new Date().toISOString().split('T')[0],
+                timestamp: Date.now()
+            };
+
+            workouts.push(workout);
+            localStorage.setItem('workouts', JSON.stringify(workouts));
+
+            // Clear form
+            document.getElementById('exerciseSelect').selectedIndex = 0;
+            document.getElementById('weight').value = '';
+            document.getElementById('reps').value = '';
+            document.getElementById('sets').value = '';
+
+            updateTodayWorkouts();
+            alert('Training erfolgreich hinzugefügt!');
+        }
+
+        function updateExerciseSelect() {
+            const select = document.getElementById('exerciseSelect');
+            select.innerHTML = '<option value="">Übung wählen...</option>';
+            
+            exercises.forEach(exercise => {
+                const option = document.createElement('option');
+                option.value = exercise.id;
+                option.textContent = `${exercise.name} (${exercise.muscleGroup})`;
+                select.appendChild(option);
+            });
+        }
+
+        function updateExercisesList() {
+            const container = document.getElementById('exercisesList');
+            
+            if (exercises.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💪</div><p>Noch keine Übungen hinzugefügt</p></div>';
+                return;
+            }
+
+            container.innerHTML = exercises.map(exercise => `
+                <div class="exercise-item">
+                    <div>
+                        <div class="exercise-name">${exercise.name}</div>
+                        <div class="exercise-stats">${exercise.muscleGroup}</div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteExercise(${exercise.id})">Löschen</button>
+                </div>
+            `).join('');
+        }
+
+        function updateTodayWorkouts() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayWorkouts = workouts.filter(w => w.date === today);
+            const container = document.getElementById('todayWorkouts');
+
+            if (todayWorkouts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🏋️</div><p>Noch keine Trainings heute</p></div>';
+                return;
+            }
+
+            container.innerHTML = todayWorkouts.map(workout => `
+                <div class="exercise-item">
+                    <div>
+                        <div class="exercise-name">${workout.exerciseName}</div>
+                        <div class="exercise-stats">${workout.sets}x ${workout.reps} @ ${workout.weight}kg</div>
+                    </div>
+                    <div class="workout-date">${new Date(workout.timestamp).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const totalWorkouts = workouts.length;
+            const totalWeight = workouts.reduce((sum, w) => sum + (w.weight * w.reps * w.sets), 0);
+
+            document.getElementById('totalWorkouts').textContent = totalWorkouts;
+            document.getElementById('totalWeight').textContent = Math.round(totalWeight);
+
+            updateProgressChart();
+            updatePersonalRecords();
+        }
+
+        function updateProgressChart() {
+            const chartContainer = document.getElementById('progressChart');
+            
+            if (workouts.length === 0) {
+                chartContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Starte dein erstes Training um deinen Fortschritt zu sehen!</p></div>';
+                return;
+            }
+
+            // Get last 7 days of data
+            const last7Days = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                const dayWorkouts = workouts.filter(w => w.date === dateStr);
+                const dayVolume = dayWorkouts.reduce((sum, w) => sum + (w.weight * w.reps * w.sets), 0);
+                
+                last7Days.push({
+                    date: dateStr,
+                    volume: dayVolume,
+                    day: date.toLocaleDateString('de-DE', { weekday: 'short' })
+                });
+            }
+
+            const maxVolume = Math.max(...last7Days.map(d => d.volume));
+            
+            chartContainer.innerHTML = last7Days.map(day => {
+                const height = maxVolume > 0 ? (day.volume / maxVolume) * 160 : 0;
+                return `
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="chart-bar" style="height: ${height}px;" title="${day.volume}kg"></div>
+                        <div style="margin-top: 8px; font-size: 12px; color: #999;">${day.day}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePersonalRecords() {
+            const container = document.getElementById('personalRecords');
+            
+            if (workouts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🏆</div><p>Keine Rekorde vorhanden</p></div>';
+                return;
+            }
+
+            const records = {};
+            
+            workouts.forEach(workout => {
+                const key = workout.exerciseName;
+                if (!records[key] || workout.weight > records[key].weight) {
+                    records[key] = {
+                        weight: workout.weight,
+                        reps: workout.reps,
+                        date: workout.date
+                    };
+                }
+            });
+
+            container.innerHTML = Object.entries(records).map(([exercise, record]) => `
+                <div class="exercise-item">
+                    <div>
+                        <div class="exercise-name">${exercise}</div>
+                        <div class="exercise-stats">${record.weight}kg × ${record.reps}</div>
+                    </div>
+                    <div class="workout-date">${new Date(record.date).toLocaleDateString('de-DE')}</div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
